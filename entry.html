@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Playground — Vanessa Atta-Fynn</title>
+<meta name="description" content="An entry from The Playground by Vanessa Atta-Fynn.">
+<meta name="theme-color" content="#0d0403">
+<link rel="stylesheet" href="assets/style.css?v=44">
+</head>
+<body data-page="entry" data-title="Playground">
+
+<div id="loader">
+  <div class="l-top"><span>VAF</span><span>Portfolio — 2026</span></div>
+  <div class="l-mid">
+    <div class="l-label">Initialising network</div>
+    <div class="l-num" id="lnum">000</div>
+  </div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<canvas id="gl"></canvas>
+<div class="grain"></div>
+<div class="cur-dot"></div><div class="cur-ring"></div>
+
+<nav>
+  <a href="index.html" class="logo" data-label="Home">VAF<em>.</em></a>
+  <div class="nav-links">
+    <a href="projects.html" data-label="Projects">Projects</a>
+<a href="leadership.html" data-label="Leadership">Leadership</a>
+<a href="teaching.html" data-label="Teaching">Teaching</a>
+<a href="research.html" data-label="Research">Research</a>
+<a href="education.html" data-label="Education">Education</a>
+<a href="unofficial.html" data-label="Unofficial">Unofficial</a>
+<a href="#contact" data-label="Contact">Contact</a>
+  </div>
+  <div class="pill"><i></i>Open to new roles</div>
+</nav>
+
+<aside class="hud">
+  <div class="hud-sec"><b id="secnum">01</b> / <span id="sectot">06</span></div>
+  <div class="hud-e"><span class="bolt">↯</span> <b id="energy">0.000</b> kWh <small>spent scrolling</small></div>
+</aside>
+<button class="sound-btn" id="sound" type="button" aria-pressed="false" aria-label="Toggle sound"><span class="sbars"><i></i><i></i><i></i><i></i></span><span class="s-label">Sound off</span></button>
+<aside class="dots"><a href="#top"><span>Entry</span></a><a href="#read"><span>Read</span></a><a href="#contact"><span>Contact</span></a></aside>
+
+<main>
+
+<section class="hero phero pg-ehero" id="top" data-s="0">
+  <div class="hero-inner">
+    <a href="unofficial.html" class="back rv" data-label="Playground">← The Playground</a>
+    <div class="kicker rv" id="enKick"></div>
+    <h1 class="display big2 rv" id="enTitle"></h1>
+    <p class="lede rv" id="enSum"></p>
+    <div class="en-meta rv" id="enMeta"></div>
+  </div>
+</section>
+
+<section class="pg-entry" id="read" data-s="1">
+  <div class="en-cover" id="enCover"></div>
+  <div class="en-actions" id="enActions"></div>
+  <article class="en-body" id="enBody"></article>
+  <div class="en-more" id="enMoreWrap">
+    <div class="kicker">More from the Playground</div>
+    <div class="pg-grid three" id="enMore"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-s="2">
+  <div class="kicker rv"><span class="idx">02</span> Contact</div>
+  <h2 class="display big" data-split>Open to Systems Developer <span class="o">and ML-adjacent roles</span> — <span class="serif">let's talk.</span></h2>
+  <div class="cgrid three">
+    <a class="rv" href="mailto:vattafynn.work@gmail.com"><small>Email</small><span>vattafynn.work@gmail.com</span></a>
+    <a class="rv" href="https://github.com/VanessaAttaFynn" target="_blank" rel="noopener"><small>GitHub</small><span>github.com/VanessaAttaFynn</span></a>
+    <a class="rv" href="https://linkedin.com/in/vanessa-atta-fynn" target="_blank" rel="noopener"><small>LinkedIn</small><span>linkedin/in/vanessa-atta-fynn</span></a>
+  </div>
+  <footer><span>Tantra Hill, Accra, Ghana</span><span>© 2026 Vanessa Atta-Fynn</span></footer>
+</section>
+<div class="en-exp" id="enExp" hidden><button type="button" class="pg-btn" id="enExpClose">✕ Close</button><iframe id="enExpFrame" title="Experience" allow="fullscreen; xr-spatial-tracking; autoplay"></iframe></div>
+
+</main>
+
+<script src="playground/pg-core.js?v=44"></script>
+<script>document.write('<script src="playground/entries.js?t=' + Date.now() + '"><\/script>')</script>
+<script src="assets/app.js?v=44"></script>
+</body>
+</html>

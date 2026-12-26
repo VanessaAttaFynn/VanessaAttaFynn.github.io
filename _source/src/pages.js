@@ -18,9 +18,15 @@ export const PAGES = {
     nets: [],
   },
   unofficial: {
-    // hero · intro (castle) · fictional worlds · anime · CS · researcher · tomorrow · girl behind the screen
-    shapes: [S.heart, S.castle, S.book, S.house, S.iris, S.sprout, S.tree, S.galaxy],
-    place: [[2.8, 0.1, 0.85, 0, 0.35], [-3.15, -0.25, 0.62, 0.08, 0], [3.0, 0, 0.82, -0.3, 0], [-3.0, 0.1, 0.9, 0.22, 1], [3.0, 0, 0.95, 0, 0.35], [-3.0, 0, 0.85, 0.05, 0.3], [3.0, 0.15, 0.9, 0, 0], [0, -0.3, 1.1, 1.08, 0.5]],
+    // The Playground: featured carousel (vortex) · collection (shape tucked away so it never sits behind the cards) · contact
+    shapes: [S.vortex, S.vortex, S.galaxy],
+    place: [[2.9, 0.05, 0.95, 0.5, 0.4], [0, -9, 0.2, 0.5, 0.4], [0, -0.3, 1.1, 1.08, 0.5]],
+    nets: [],
+  },
+  entry: {
+    // one Playground entry: small vortex by the title · reading area (shape tucked away) · contact
+    shapes: [S.vortex, S.vortex, S.galaxy],
+    place: [[3.3, 0.35, 0.6, 0.5, 0.4], [0, -9, 0.2, 0.5, 0.4], [0, -0.3, 1.1, 1.08, 0.5]],
     nets: [],
   },
   research: {

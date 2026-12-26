@@ -5,10 +5,12 @@ import Lenis from 'lenis';
 import { createScene } from './scene.js';
 import { PAGES } from './pages.js';
 import { createSound } from './sound.js';
+import { initPlayground } from './playground.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const page = PAGES[document.body.dataset.page] || PAGES.home;
+initPlayground(); // builds the Playground cards / entry page first, so the hover, tilt and transition code below sees them
 const sound = createSound();
 const isMobile = matchMedia('(max-width: 860px)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
@@ -27,11 +29,12 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('cli
 
 /* ---------------- page transitions ---------------- */
 const loader = document.getElementById('loader');
+const isInternal = (a) => { const h = a.getAttribute('href'); return !!h && !h.startsWith('#') && !/^(https?:|mailto:|tel:)/.test(h) && a.target !== '_blank'; };
 document.querySelectorAll('a[href]').forEach((a) => {
-  const href = a.getAttribute('href');
-  if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:)/.test(href) || a.target === '_blank') return;
+  if (!isInternal(a)) return;
   a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !isInternal(a)) return;
+    const href = a.getAttribute('href'); // read on click: some links (the Playground panel) change their target after load
     e.preventDefault();
     const toHome = /^index\.html/.test(href);
     loader.querySelector('.l-num').textContent = toHome ? '000' : '';
@@ -47,7 +50,8 @@ addEventListener('pageshow', (e) => { if (e.persisted) gsap.set(loader, { yPerce
 const S = createScene(document.getElementById('gl'), isMobile, page.shapes, page.nets);
 addEventListener('resize', () => { S.resize(); measure(); });
 
-const KEY = page.place.map((p, i) => (isMobile ? [0, i === 0 ? 0.7 : 0, p[2] * 0.66, p[3], p[4]] : p));
+// on phones shapes are centred; a shape parked far off-screen (|y| > 5, used behind card grids) stays parked
+const KEY = page.place.map((p, i) => (isMobile ? [0, Math.abs(p[1]) > 5 ? p[1] : (i === 0 ? 0.7 : 0), p[2] * 0.66, p[3], p[4]] : p));
 const sections = [...document.querySelectorAll('[data-s]')];
 let tops = [];
 function measure() { tops = sections.map((s) => s.getBoundingClientRect().top + scrollY); }

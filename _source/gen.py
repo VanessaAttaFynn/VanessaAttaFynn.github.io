@@ -6,25 +6,17 @@ os.makedirs(D + '/assets', exist_ok=True)
 subprocess.run(['npx', 'esbuild', 'src/main.js', '--bundle', '--minify', '--format=iife', '--target=es2020',
                 '--legal-comments=none', f'--outfile={D}/assets/app.js'], check=True, cwd='/tmp/v3d')
 
-F = '/tmp/fonts/node_modules/@fontsource'
-def ff(fam, path, style='normal', w=400):
-    b = base64.b64encode(open(f'{F}/{path}', 'rb').read()).decode()
-    return f"@font-face{{font-family:'{fam}';font-style:{style};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b}) format('woff2')}}\n"
-fonts = ''.join([ff('Anton', 'anton/files/anton-latin-400-normal.woff2'),
-                 ff('Instrument Serif', 'instrument-serif/files/instrument-serif-latin-400-normal.woff2'),
-                 ff('Instrument Serif', 'instrument-serif/files/instrument-serif-latin-400-italic.woff2', 'italic'),
-                 ff('Inter', 'inter/files/inter-latin-400-normal.woff2'), ff('Inter', 'inter/files/inter-latin-500-normal.woff2', w=500),
-                 ff('Inter', 'inter/files/inter-latin-600-normal.woff2', w=600), ff('Inter', 'inter/files/inter-latin-700-normal.woff2', w=700)])
+# fonts are kept pre-embedded in fonts.css (Anton, Instrument Serif, Inter as base64 woff2)
+fonts = open('/tmp/v3d/fonts.css').read()
 open(f'{D}/assets/style.css', 'w').write(fonts + open('/tmp/v3d/src/style.css').read() + open('/tmp/v3d/src/pages.css').read())
 
 NAV = [('Projects', 'projects.html', 'projects'), ('Leadership', 'leadership.html', 'leadership'),
        ('Teaching', 'teaching.html', 'teaching'), ('Research', 'research.html', 'research'), ('Education', 'education.html', 'education'), ('Unofficial', 'unofficial.html', 'unofficial'), ('Contact', '#contact', None)]
 
-def chrome(page, title, dots, body, desc):
+def chrome(page, title, dots, body, desc, pre=''):
     links = []
     for label, href, key in NAV:
         if page == 'home' and href.startswith('index.html#'): href = href[len('index.html'):]
-        if page == 'unofficial' and href == '#contact': href = 'index.html#contact'
         links.append(f'<a href="{href}"{" class=cur" if key == page else ""} data-label="{label}">{label}</a>')
     dot_html = ''.join(f'<a href="#{i}"><span>{l}</span></a>' for i, l in dots)
     return f'''<!DOCTYPE html>
@@ -37,7 +29,7 @@ def chrome(page, title, dots, body, desc):
 <meta name="theme-color" content="#0d0403">
 <link rel="stylesheet" href="assets/style.css?v=44">
 </head>
-<body data-page="{page}" data-title="{ {'home':'Vanessa','projects':'Projects','leadership':'Leadership','teaching':'Teaching','research':'Research','education':'Education','unofficial':'Unofficial'}[page] }">
+<body data-page="{page}" data-title="{ {'home':'Vanessa','projects':'Projects','leadership':'Leadership','teaching':'Teaching','research':'Research','education':'Education','unofficial':'Playground','entry':'Playground'}[page] }">
 
 <div id="loader">
   <div class="l-top"><span>VAF</span><span>Portfolio — 2026</span></div>
@@ -71,7 +63,7 @@ def chrome(page, title, dots, body, desc):
 {body}
 </main>
 
-<script src="assets/app.js?v=44"></script>
+{pre}<script src="assets/app.js?v=44"></script>
 </body>
 </html>
 '''
@@ -416,72 +408,84 @@ pages['research'] = chrome('research', 'Research — Vanessa Atta-Fynn',
     r, 'Research — a priori prediction of neural network training energy: systematic review, CAL-ENERGY and CAL-TRANSFER.')
 
 
-# ---------------- UNOFFICIALLY (her own words, verbatim) ----------------
-import re as _re, html as _html
-def _inline(t):
-    t = _html.escape(t, quote=False)
-    t = _re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
-    t = _re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
-    return t.replace('♡', '<span class="hrt">♡</span>')
-def _para(p):
-    raw = p.strip()
-    if raw.startswith('**') and raw.endswith('**') and raw.count('**') == 2:
-        return f'<p class="pull rv">{_inline(raw)}</p>'
-    if len(raw) <= 62:
-        return f'<p class="beat rv">{_inline(raw)}</p>'
-    return f'<p class="rv">{_inline(raw)}</p>'
-md = open('/tmp/v3d/src/unofficial.md', encoding='utf-8').read().strip().split('\n')
-title = md[0].lstrip('# ').strip()
-sub = md[1].strip().strip('*')
-blocks, cur = [], {'h': None, 'ps': []}
-buf = []
-def _flush():
-    if buf: cur['ps'].append(' '.join(buf)); buf.clear()
-for line in md[2:]:
-    if line.startswith('## '):
-        _flush(); blocks.append(cur); cur = {'h': line[3:].strip(), 'ps': []}
-    elif not line.strip(): _flush()
-    else: buf.append(line.strip())
-_flush(); blocks.append(cur)
-intro = blocks[0]['ps']
-hello = intro[0]
-title_html = _inline(title).replace('About Me <span class="hrt">♡</span>', '<span class="serif">About Me ♡</span>')
+# ---------------- THE PLAYGROUND (unofficial.html) + ENTRY DETAIL PAGE (entry.html) ----------------
+# Cards are NOT written here: they are built in the browser from playground/entries.js,
+# which the private Playground editor writes. Never overwrite the live entries.js from here.
+import shutil
+os.makedirs(f'{D}/playground', exist_ok=True)
+shutil.copy('/tmp/v3d/src/pg-core.js', f'{D}/playground/pg-core.js')
+PG_PRE = ('<script src="playground/pg-core.js?v=44"></script>\n'
+          '<script>document.write(\'<script src="playground/entries.js?t=\' + Date.now() + \'"><\\/script>\')</script>\n')
 u = f"""
-<section class="hero phero soft" id="top" data-s="0">
+<section class="hero pg-hero" id="top" data-s="0">
+  <div class="pg-media" id="pgMedia"></div>
+  <div class="hero-inner pg-hero-inner">
+    <div class="kicker rv">The Playground</div>
+    <div class="pg-lab rv" id="pgLab"></div>
+    <h1 class="display pg-title rv" id="pgTitle"></h1>
+    <p class="lede pg-sub rv" id="pgSub"></p>
+    <div class="pg-actions rv"><button type="button" class="pg-btn" id="pgGo">Explore →</button><a href="#collection" class="pg-btn ghost">See everything ↓</a></div>
+  </div>
+  <div class="pg-ctrl rv"><div class="pg-dots" id="pgDots"></div><button type="button" class="pg-arrow" id="pgPrev" aria-label="Previous">←</button><button type="button" class="pg-arrow" id="pgNext" aria-label="Next">→</button></div>
+</section>
+
+<section class="pg-coll" id="collection" data-s="1">
+  <div class="kicker rv">Unofficial</div>
+  <h2 class="display big2" data-split>Explore my <span class="serif">little universe.</span></h2>
+  <p class="pg-tag rv">Things I make, things I love, and things I dream of.</p>
+  <div class="pg-bar rv">
+    <label class="pg-search"><span>⌕</span><input id="pgQ" type="search" placeholder="Search experiments, essays, papers…" autocomplete="off"></label>
+    <select id="pgSort" aria-label="Sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A → Z</option><option value="feat">Featured first</option></select>
+  </div>
+  <div class="pg-cats rv" id="pgCats"></div>
+  <div class="pg-count" id="pgCount"></div>
+  <div class="pg-grid" id="pgGrid"></div>
+  <p class="pg-empty" id="pgEmpty" hidden>Nothing here yet… but give it time.</p>
+</section>
+""" + CONTACT_SUB.format(n=2, idx='02') + """
+<div class="pg-veil" id="pgVeil"></div>
+<aside class="pg-drawer" id="pgDrawer" data-lenis-prevent aria-label="Entry preview">
+  <button type="button" class="pg-arrow pg-x" id="pgDClose" aria-label="Close">✕</button>
+  <div class="pg-thumb" id="pgDThumb"></div>
+  <div class="pg-din">
+    <div class="pg-meta" id="pgDMeta"></div>
+    <h3 id="pgDTitle"></h3>
+    <div class="pg-date" id="pgDDate"></div>
+    <p id="pgDSum"></p>
+    <a class="pg-btn" id="pgDGo" href="entry.html" data-label="Read">Read the full entry →</a>
+  </div>
+</aside>
+"""
+pages['unofficial'] = chrome('unofficial', 'The Playground — Vanessa Atta-Fynn',
+    [('top', 'Featured'), ('collection', 'Explore'), ('contact', 'Contact')], u,
+    'The Playground — experiments, essays, research notes and ideas by Vanessa Atta-Fynn.', pre=PG_PRE)
+
+en = """
+<section class="hero phero pg-ehero" id="top" data-s="0">
   <div class="hero-inner">
-    <a href="index.html" class="back rv" data-label="Home">← Back home</a>
-    <div class="kicker rv">Unofficial</div>
-    <h1 class="display mega" data-split>{title_html}</h1>
-    <p class="lede rv"><em>{_inline(sub)}</em></p>
-    <p class="hello rv">{_inline(hello)}</p>
-  </div>
-  <div class="scroll-hint rv"><i></i>Scroll</div>
-</section>
-"""
-secs = [('intro', None, intro[1:])] + [(_re.sub(r'[^a-z]+', '-', b['h'].lower()).strip('-'), b['h'], b['ps']) for b in blocks[1:]]
-dots = [('top', 'Hello')]
-for i, (sid, h, ps) in enumerate(secs, start=1):
-    side = 'left' if i % 2 == 0 else 'right'
-    if side == 'right': side = 'right'
-    sign = ''
-    if ps and ps[-1].startswith('*Just a girl'):
-        sign = f'<div class="signoff rv"><span>{_inline(ps[-2])}</span><span>{_inline(ps[-1])}</span></div>'
-        ps = ps[:-2]
-    head = f'<h2 class="soft-h" data-split>{_inline(h)}</h2>' if h else ''
-    body = ''.join(_para(p) for p in ps)
-    u += f"""
-<section class="proj {side} soft" id="{sid}" data-s="{i}">
-  <div class="col">
-    <div class="kicker rv"><span class="idx">{i:02d}</span></div>
-    {head}
-    <div class="letter glass">{body}{sign}</div>
+    <a href="unofficial.html" class="back rv" data-label="Playground">← The Playground</a>
+    <div class="kicker rv" id="enKick"></div>
+    <h1 class="display big2 rv" id="enTitle"></h1>
+    <p class="lede rv" id="enSum"></p>
+    <div class="en-meta rv" id="enMeta"></div>
   </div>
 </section>
+
+<section class="pg-entry" id="read" data-s="1">
+  <div class="en-cover" id="enCover"></div>
+  <div class="en-actions" id="enActions"></div>
+  <article class="en-body" id="enBody"></article>
+  <div class="en-more" id="enMoreWrap">
+    <div class="kicker">More from the Playground</div>
+    <div class="pg-grid three" id="enMore"></div>
+  </div>
+</section>
+""" + CONTACT_SUB.format(n=2, idx='02') + """
+<div class="en-exp" id="enExp" hidden><button type="button" class="pg-btn" id="enExpClose">✕ Close</button><iframe id="enExpFrame" title="Experience" allow="fullscreen; xr-spatial-tracking; autoplay"></iframe></div>
 """
-    dots.append((sid, h.split(' and ')[0] if h else 'Where do I begin?'))
-u += '\n<footer class="soft-foot"><span>Tantra Hill, Accra, Ghana</span><span>© 2026 Vanessa Atta-Fynn</span></footer>\n'
-pages['unofficial'] = chrome('unofficial', 'A Little More About Me — Vanessa Atta-Fynn', dots, u,
-    'A little more about Vanessa Atta-Fynn — the stories, worlds and dreams behind the work.')
+pages['entry'] = chrome('entry', 'The Playground — Vanessa Atta-Fynn',
+    [('top', 'Entry'), ('read', 'Read'), ('contact', 'Contact')], en,
+    'An entry from The Playground by Vanessa Atta-Fynn.', pre=PG_PRE)
 
 # ---------------- EDUCATION ----------------
 import sys; sys.path.insert(0, '/tmp/v3d/src'); from edu_parts import MSC, BSC, CERTS
@@ -498,7 +502,7 @@ pages['education'] = chrome('education', 'Education — Vanessa Atta-Fynn',
     [('top', 'Education'), ('contact', 'Contact')],
     e, 'Education — MSc and BSc in Computer Science, University of Ghana, plus certifications and training.')
 
-names = {'home': 'index.html', 'projects': 'projects.html', 'leadership': 'leadership.html', 'teaching': 'teaching.html', 'research': 'research.html', 'education': 'education.html', 'unofficial': 'unofficial.html'}
+names = {'home': 'index.html', 'projects': 'projects.html', 'leadership': 'leadership.html', 'teaching': 'teaching.html', 'research': 'research.html', 'education': 'education.html', 'unofficial': 'unofficial.html', 'entry': 'entry.html'}
 for k, html in pages.items():
     open(f'{D}/{names[k]}', 'w').write(html)
 print('ok', {k: len(v) for k, v in pages.items()}, os.path.getsize(f'{D}/assets/app.js') // 1024, 'KB js')
