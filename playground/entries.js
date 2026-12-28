@@ -11,7 +11,7 @@ window.PLAYGROUND = [
     "date": "2026-12-26",
     "featured": true,
     "inProgress": true,
-    "image": "",
+    "image": "assets/playground/wonkyexe.jpg",
     "art": {
       "style": "stars",
       "colors": [
