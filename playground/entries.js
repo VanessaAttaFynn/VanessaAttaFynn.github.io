@@ -85,17 +85,18 @@ window.PLAYGROUND = [
     "body": "An idea I'm working toward: an interactive 3D flood and physics sandbox that runs right in the browser, using urban flooding in Accra as its case study."
   },
   {
-    "id": "a-heart-full-of-anime",
-    "title": "A Heart Full of Anime",
-    "summary": "Attack on Titan, Howl’s Moving Castle, and the stories that stuck with me.",
+    "id": "audiauto",
+    "title": "AudiAuto",
+    "summary": "An electric Audi race car in a dark 3D studio. Scroll down, and the paint melts away into pure wireframe.",
     "categories": [
-      "Inspiration & Ideas"
+      "Creative Technology",
+      "Software Engineering"
     ],
-    "type": "Essay",
-    "date": "2026-10-20",
-    "featured": false,
+    "type": "Experiment",
+    "date": "2026-12-28",
+    "featured": true,
     "inProgress": false,
-    "image": "",
+    "image": "assets/playground/audiauto.jpg",
     "art": {
       "style": "rings",
       "colors": [
@@ -104,9 +105,14 @@ window.PLAYGROUND = [
         "#140726"
       ]
     },
-    "links": [],
-    "experience": "",
-    "body": "If you ask me about my favorite anime, **Attack on Titan** will probably escape my lips before you've even finished the question.\n\nI adore it.\n\nNot merely for its battles or breathtaking storytelling, but for the uncomfortable questions it leaves behind.\n\nWhat is freedom worth? How far should someone go to protect the people they love? Can two people stand on opposite sides of a war and both believe, with all their hearts, that they're doing the right thing?\n\nI think what makes Attack on Titan so unforgettable is that its characters are painfully human. They're brave and frightened, loving and cruel, selfish and selfless, sometimes all at once.\n\nI recognize little fragments of humanity in them. Perhaps even fragments of myself.\n\nAnd then, when my heart has endured quite enough tragedy, there's **Howl's Moving Castle**.\n\nOh, Howl's Moving Castle. ♡\n\nThe rolling green hills, the little towns tucked beneath enormous skies, the music, the magic, the strange moving castle, the quiet tenderness of it all.\n\nIt feels like a world painted with love.\n\nSome stories make you want to know what happens next. Others make you wish you could step through the screen, settle into a little cottage, and stay there forever.\n\nHowl's Moving Castle is the latter for me.\n\nI think I could spend an entire lifetime in a world like that, growing flowers, watching sunsets, and occasionally falling in love with a mysterious wizard who has a flair for dramatics.\n\nThough, knowing myself, I'd probably end up trying to figure out how the castle works."
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/VanessaAttaFynn/AudiAuto"
+      }
+    ],
+    "experience": "https://vanessaattafynn.github.io/AudiAuto/",
+    "body": "It started with a simple wish: I wanted to build something super cool.\n\nAudiAuto is a car you can explore in your browser. You begin in a dark studio, where long ceiling lights slide across the paint as you turn the car. Then you scroll, and a glowing red line sweeps down the body, stripping it from glossy paint to bare wireframe.\n\n\n![](assets/playground/AudiAuto-my7v7a5b.jpg)\n\n\nThe showroom\nA glossy floor, soft reflections and studio lighting. Drag to turn the car and zoom in to look closer.\n\nThe engineering view\nThe same car, drawn in lines. Click a part, like the wheels or the cabin, and it lights up while everything else fades. You can also see right through the car.\n\n\n![](assets/playground/AudiAuto-my7v7jnw.jpg)\n\n\nThe trick behind it\nNothing actually transforms. Two cars sit in exactly the same spot, one painted and one made of lines. An invisible sheet slides down through both, showing lines above it and paint below.\n\nWhat came next\nThis project left me with a bigger question: can a virtual car behave like the real one? That's what I'm exploring next.\n\nMade with Three.js, JavaScript and Vite.\n\nCar model: \"2018 | Audi E-tron Vision Gran Turismo\" (https://skfb.ly/oVuPG) by kevin (ケビン), licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). I changed the materials and lighting."
   },
   {
     "id": "of-fictional-worlds-and-other-great-loves",
