@@ -1,28 +1,33 @@
 /* The Playground entries — written by the Playground editor. Safe to edit by hand too. */
 window.PLAYGROUND = [
   {
-    "id": "a-love-letter-to-tomorrow",
-    "title": "A Love Letter to Tomorrow",
-    "summary": "Solarpunk, and the future I want to help build.",
+    "id": "wonkyexe",
+    "title": "WonkyEXE",
+    "summary": "Ten little experiments in 3D graphics, from a lonely spinning cube to an entire miniature world. A playful exploration of geometry, animation, textures, particles and the art of bringing virtual worlds to life.",
     "categories": [
-      "Inspiration & Ideas"
+      "Creative Technology"
     ],
-    "type": "Essay",
-    "date": "2026-11-02",
+    "type": "Experiment",
+    "date": "2026-12-26",
     "featured": true,
-    "inProgress": false,
+    "inProgress": true,
     "image": "",
     "art": {
-      "style": "sun",
+      "style": "stars",
       "colors": [
-        "#3a7d44",
-        "#e8c547",
-        "#0d2b1a"
+        "#1f6fb2",
+        "#7fd3e6",
+        "#06121f"
       ]
     },
-    "links": [],
-    "experience": "",
-    "body": "Sometimes I wonder what the world will look like a hundred years from now.\n\nWill our cities be filled with gardens and sunlight? Will our buildings breathe with greenery, our machines run quietly on cleaner energy, and our technologies exist in harmony with nature?\n\nWill we have created artificial intelligence that expands human creativity rather than replacing our desire to think?\n\nOr will we become so accustomed to machines knowing everything that we gradually forget how to understand things ourselves?\n\nI don't know.\n\nPerhaps that's what makes the future so fascinating.\n\nI find myself drawn to the idea of a *solarpunk* world. One where technological advancement and the natural world aren't enemies, but partners in something beautiful.\n\nA world where progress isn't measured only by how much we can build, but by how thoughtfully we build it.\n\nI don't believe technology is inherently our salvation or our downfall. I think it is, in many ways, a reflection of the people creating it: our ambitions, our fears, our generosity, and sometimes our carelessness.\n\nAnd that gives me hope.\n\nBecause if the future is something we create, then surely we can choose to create something worth loving.\n\nI don't expect to change the world single-handedly. I'm only one curious girl with a laptop, a head full of ideas, and an admittedly unreasonable number of dreams.\n\nBut perhaps I can contribute a little.\n\nA question answered. A system improved. An idea shared. A discovery that becomes the foundation for something wonderful long after I'm gone.\n\nI think that would be a lovely way to spend a lifetime."
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/VanessaAttaFynn/WonkyEXE"
+      }
+    ],
+    "experience": "https://vanessaattafynn.github.io/WonkyEXE/",
+    "body": "**Small experiments. Wonky creations. Endless curiosity.**\n\nWonkyEXE is my little experimental laboratory for learning computer graphics and exploring the creative possibilities of Three.js.\n\nThe idea is simple: build ten increasingly complex 3D experiences, each introducing something new. From a lonely rotating cube and a slightly questionable snowman to particle galaxies, misty forests and miniature worlds, every experiment is an opportunity to understand how virtual environments are constructed and brought to life.\n\nRather than jumping straight into building complex virtual reality experiences, I want to understand the fundamentals behind them: geometry, transformations, animation, lighting, materials, textures and the little details that make digital worlds feel alive.\n\nWonkyEXE is an ongoing learning adventure, built one experiment at a time. Some things might look beautiful. Others might look absolutely ridiculous. That's part of the fun.\n\n**Built with:** Three.js, JavaScript and Vite."
   },
   {
     "id": "elasticloco-playground",
