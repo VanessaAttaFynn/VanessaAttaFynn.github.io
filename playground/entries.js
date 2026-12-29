@@ -188,35 +188,37 @@ window.PLAYGROUND = [
     "body": "As much as I adore imaginary worlds, there's something equally enchanting about discovering how our real one works.\n\nI love learning.\n\nNot just the comfortable kind, where someone explains something beautifully and everything makes sense, but also the frustrating kind. The kind where you spend days wrestling with an idea, question everything you thought you understood, and then, quite suddenly, something clicks.\n\nThat little moment of discovery?\n\nOh, I live for those.\n\nMy journey into research has been one of the loveliest surprises of my academic life.\n\nOver the past year, I've had the opportunity to work closely with my professor on four research projects, two of which have developed into research papers.\n\nMy own research has explored something that might sound a little less magical at first: predicting how much energy neural networks consume during training.\n\nBut to me, there's a beautiful question hidden beneath all those numbers.\n\n**Can we teach our increasingly intelligent machines to be a little kinder to the world that sustains them?**\n\nArtificial intelligence is extraordinary. Yet the computational infrastructure behind it demands energy, materials, and resources.\n\nI find myself dreaming about a future where intelligence doesn't have to come at such a tremendous environmental cost.\n\nSmaller, more efficient models. Smarter computing systems. Data centers that work in greater harmony with the environment.\n\nPerhaps even technologies we haven't imagined yet.\n\nAnd now, I hope to begin a PhD, to spend a few wonderful years exploring questions that don't have answers yet.\n\nI know research isn't always glamorous. There will be failed experiments, stubborn problems, papers that refuse to cooperate, and days when I wonder why I voluntarily signed up for all this.\n\nBut I think there's something profoundly romantic about dedicating years of your life to understanding a tiny piece of the universe a little better.\n\nEspecially when that understanding might someday help someone else."
   },
   {
-    "id": "the-girl-behind-the-screen",
-    "title": "The Girl Behind the Screen",
-    "summary": "Everything worth doing is worth doing well.",
+    "id": "minecraft-new-world",
+    "title": "Mmminecraft",
+    "summary": "Its not minecraft I promise.",
     "categories": [
-      "Inspiration & Ideas"
+      "Art & Design",
+      "Game"
     ],
-    "type": "Essay",
+    "type": "Artwork",
     "date": "2026-09-01",
     "featured": false,
     "inProgress": false,
-    "image": "",
+    "image": "assets/playground/minecraft-new-world.png",
     "art": {
       "style": "rings",
       "colors": [
-        "#A5A79B",
-        "#E8D2B5",
+        "#a5a79b",
+        "#e8d2b5",
         "#141210"
       ]
     },
     "links": [],
     "experience": "",
-    "body": "Of course, there is more to me than research, technology, and fictional people who occasionally ruin my emotional stability.\n\nI have always loved drawing.\n\nThere's something peaceful about watching a blank page slowly become something that existed only in your imagination moments before. I think art and programming are rather similar in that way. Both begin with an idea, a little patience, and the stubborn belief that you can make something out of nothing.\n\nI enjoy staying active, going to the gym, and discovering what my body is capable of. I love the thought of swimming, traveling, exploring unfamiliar places, and collecting little memories from corners of the world I've never seen.\n\nI'm also quite fond of beautiful things. Not necessarily expensive things, mind you. Sometimes it's a lovely landscape, an unexpectedly pretty sky, a melody, an illustration, or a sentence in a book that makes me stop reading just to admire it.\n\nI can be ambitious, occasionally impatient, and perhaps a little too emotionally invested in the futures I've imagined for myself.\n\nI dream big. Sometimes embarrassingly big.\n\nAnd when things don't unfold the way I hoped, I feel that deeply too.\n\nBut I suppose that's part of being someone who loves things wholeheartedly.\n\nWhen I was little, my father used to tell me something I've carried with me ever since:\n\n**\"Everything worth doing is worth doing well.\"**\n\nI don't think I understood the weight of those words back then. They were simply something my father would say, one of those little pieces of wisdom that quietly settle into your childhood and make a home somewhere in your heart.\n\nYears passed, and somewhere along my academic journey, I heard those very words again.\n\nThis time, from my professor.\n\nI remember how strangely wonderful it felt. As though, for just a moment, the little girl I used to be and the woman I was becoming had met somewhere in the middle.\n\nAnd suddenly, those familiar words meant something new.\n\nPerhaps doing something well isn't always about being the best, or getting everything right. Perhaps it's about giving a little piece of yourself to the things you believe are worth doing. About caring enough to try, even when no one is watching.\n\nI think that's the kind of person I'd like to keep becoming.\n\nSomeone who works hard, loves deeply, remains curious, and never becomes too grown-up to dream.\n\nAnd if, somewhere along the way, I get to leave behind something beautiful, something that makes another person's world a little better...\n\nWell, wouldn't that be a lovely story to have lived? ♡\n\n*With love,*\n\n*Just a girl, somewhere between reality and a daydream.* ♡"
+    "body": "Nothing better than creating a new world to explore again.\nWhat can I say? Its fun. Itssss Mmminecraft UwU"
   },
   {
     "id": "the-lamb",
     "title": "The Lamb Fan Art",
     "summary": "Cult of the Lamb Fan Art (❁´◡`❁)",
     "categories": [
-      "Art & Design"
+      "Art & Design",
+      "Game"
     ],
     "type": "Artwork",
     "date": "2026-08-25",
