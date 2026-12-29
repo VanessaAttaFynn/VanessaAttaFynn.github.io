@@ -69,9 +69,9 @@ window.PLAYGROUND = [
     ],
     "type": "Concept",
     "date": "2026-11-22",
-    "featured": true,
+    "featured": false,
     "inProgress": true,
-    "image": "",
+    "image": "assets/playground/floodlab.png",
     "art": {
       "style": "wave",
       "colors": [
@@ -115,17 +115,18 @@ window.PLAYGROUND = [
     "body": "It started with a simple wish: I wanted to build something super cool.\n\nAudiAuto is a car you can explore in your browser. You begin in a dark studio, where long ceiling lights slide across the paint as you turn the car. Then you scroll, and a glowing red line sweeps down the body, stripping it from glossy paint to bare wireframe.\n\n\n![](assets/playground/AudiAuto-my7v7a5b.jpg)\n\n\nThe showroom\nA glossy floor, soft reflections and studio lighting. Drag to turn the car and zoom in to look closer.\n\nThe engineering view\nThe same car, drawn in lines. Click a part, like the wheels or the cabin, and it lights up while everything else fades. You can also see right through the car.\n\n\n![](assets/playground/AudiAuto-my7v7jnw.jpg)\n\n\nThe trick behind it\nNothing actually transforms. Two cars sit in exactly the same spot, one painted and one made of lines. An invisible sheet slides down through both, showing lines above it and paint below.\n\nWhat came next\nThis project left me with a bigger question: can a virtual car behave like the real one? That's what I'm exploring next.\n\nMade with Three.js, JavaScript and Vite.\n\nCar model: \"2018 | Audi E-tron Vision Gran Turismo\" (https://skfb.ly/oVuPG) by kevin (ケビン), licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/). I changed the materials and lighting."
   },
   {
-    "id": "of-fictional-worlds-and-other-great-loves",
-    "title": "Of Fictional Worlds and Other Great Loves",
-    "summary": "The books and worlds I keep returning to.",
+    "id": "proving-ground",
+    "title": "Proving Grounds",
+    "summary": "Can a virtual car perform like the real one? I gave a digital Tesla real-world data, put it on a night track, and raced it against the truth.",
     "categories": [
-      "Inspiration & Ideas"
+      "Creative Technology",
+      "Software Engineering"
     ],
-    "type": "Essay",
-    "date": "2026-10-12",
-    "featured": false,
-    "inProgress": false,
-    "image": "",
+    "type": "Experiment",
+    "date": "2026-12-12",
+    "featured": true,
+    "inProgress": true,
+    "image": "assets/playground/proving-ground.png",
     "art": {
       "style": "stars",
       "colors": [
@@ -134,9 +135,14 @@ window.PLAYGROUND = [
         "#1d0f05"
       ]
     },
-    "links": [],
-    "experience": "",
-    "body": "I have always believed that imagination is one of humanity's loveliest gifts.\n\nThink about it. Someone, somewhere, can dream up an entire universe, give it a history, fill it with people who have never existed, and somehow make millions of strangers feel as though they've lived there.\n\nHow extraordinary is that?\n\nI'm an enthusiastic consumer of fantasy and fiction in almost every form. Novels, manga, manhwa, manhua, anime, movies... if there's a world worth getting lost in, chances are I'll happily disappear into it.\n\nOne of my dearest favorites is **Omniscient Reader's Viewpoint**.\n\nThere's something incredibly romantic about the idea of a reader who knows a story so intimately that, when the world of that story becomes reality, his love and knowledge of it become his greatest strengths.\n\nPerhaps that's what I adore most about Kim Dokja. He isn't simply someone who reads stories. He's someone whose life was shaped by one. And when the time comes, he gets to become part of it.\n\nIsn't that every reader's secret little dream?\n\nThen there's **How to Live as a Villain**, which appeals to a slightly less innocent side of my literary tastes. Hehe.\n\nNot every protagonist needs to be a shining knight with an impeccable moral compass. Sometimes, I enjoy watching a clever, selfish, wonderfully questionable character scheme his way through a world that isn't particularly kind itself.\n\nWould I endorse all his decisions? Absolutely not.\n\nWould I eagerly turn the page to see what outrageous thing he does next?\n\n...Unfortunately, yes. ♡"
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/VanessaAttaFynn/ProvingGround"
+      }
+    ],
+    "experience": "https://vanessaattafynn.github.io/ProvingGround/",
+    "body": "It started with a question: if I give a virtual car the same weight, power, grip and drag as a real one, will it perform like the real one?\n\nProving Ground is a night test track in your browser. Press Launch, and a 2024 Tesla Model 3 Performance takes off while its times appear next to the real car's.\n\nHow it works\nThe car's weight and drag come from official US government data. I tuned its grip and power using only two real test results. Everything else, the simulation had to predict by itself.\n\nWhat happened\nIt predicted the quarter mile in 11.09 seconds. The real car took 11.0. All three predicted times landed within a tenth of a second.\n\nWhat it got wrong\nMy car crosses the line at 128 mph, but the real one does about 124. The real car probably loses power as it goes faster, and mine doesn't know that yet. That's the next thing I'm solving.\n\nWhat's next\nReal power data, braking, cornering, and roads with less grip.\n\nMade with Three.js, JavaScript and Vite.\n\nCredits: Car model by geyges on Sketchfab. Real test times by Edmunds. Weight and drag data from the US Environmental Protection Agency."
   },
   {
     "id": "how-i-fell-in-love-with-computer-science",
@@ -149,7 +155,7 @@ window.PLAYGROUND = [
     "date": "2026-09-28",
     "featured": false,
     "inProgress": false,
-    "image": "",
+    "image": "assets/playground/how-i-fell-in-love-with-computer-science.png",
     "art": {
       "style": "grid",
       "colors": [
@@ -190,7 +196,7 @@ window.PLAYGROUND = [
   {
     "id": "minecraft-new-world",
     "title": "Mmminecraft",
-    "summary": "Its not minecraft I promise.",
+    "summary": "It's not minecraft I promise.",
     "categories": [
       "Art & Design",
       "Game"
