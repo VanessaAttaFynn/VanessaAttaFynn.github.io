@@ -212,27 +212,27 @@ window.PLAYGROUND = [
     "body": "Of course, there is more to me than research, technology, and fictional people who occasionally ruin my emotional stability.\n\nI have always loved drawing.\n\nThere's something peaceful about watching a blank page slowly become something that existed only in your imagination moments before. I think art and programming are rather similar in that way. Both begin with an idea, a little patience, and the stubborn belief that you can make something out of nothing.\n\nI enjoy staying active, going to the gym, and discovering what my body is capable of. I love the thought of swimming, traveling, exploring unfamiliar places, and collecting little memories from corners of the world I've never seen.\n\nI'm also quite fond of beautiful things. Not necessarily expensive things, mind you. Sometimes it's a lovely landscape, an unexpectedly pretty sky, a melody, an illustration, or a sentence in a book that makes me stop reading just to admire it.\n\nI can be ambitious, occasionally impatient, and perhaps a little too emotionally invested in the futures I've imagined for myself.\n\nI dream big. Sometimes embarrassingly big.\n\nAnd when things don't unfold the way I hoped, I feel that deeply too.\n\nBut I suppose that's part of being someone who loves things wholeheartedly.\n\nWhen I was little, my father used to tell me something I've carried with me ever since:\n\n**\"Everything worth doing is worth doing well.\"**\n\nI don't think I understood the weight of those words back then. They were simply something my father would say, one of those little pieces of wisdom that quietly settle into your childhood and make a home somewhere in your heart.\n\nYears passed, and somewhere along my academic journey, I heard those very words again.\n\nThis time, from my professor.\n\nI remember how strangely wonderful it felt. As though, for just a moment, the little girl I used to be and the woman I was becoming had met somewhere in the middle.\n\nAnd suddenly, those familiar words meant something new.\n\nPerhaps doing something well isn't always about being the best, or getting everything right. Perhaps it's about giving a little piece of yourself to the things you believe are worth doing. About caring enough to try, even when no one is watching.\n\nI think that's the kind of person I'd like to keep becoming.\n\nSomeone who works hard, loves deeply, remains curious, and never becomes too grown-up to dream.\n\nAnd if, somewhere along the way, I get to leave behind something beautiful, something that makes another person's world a little better...\n\nWell, wouldn't that be a lovely story to have lived? ♡\n\n*With love,*\n\n*Just a girl, somewhere between reality and a daydream.* ♡"
   },
   {
-    "id": "hello-stranger",
-    "title": "Hello Again, Stranger",
-    "summary": "For the curious souls who wandered beyond my résumé.",
+    "id": "the-lamb",
+    "title": "The Lamb Fan Art",
+    "summary": "Cult of the Lamb Fan Art (❁´◡`❁)",
     "categories": [
-      "Inspiration & Ideas"
+      "Art & Design"
     ],
-    "type": "Essay",
+    "type": "Artwork",
     "date": "2026-08-25",
     "featured": false,
     "inProgress": false,
-    "image": "",
+    "image": "assets/playground/the-lamb.png",
     "art": {
       "style": "stars",
       "colors": [
         "#c23a2c",
-        "#E8D2B5",
+        "#e8d2b5",
         "#1a0604"
       ]
     },
     "links": [],
     "experience": "",
-    "body": "Hello again, stranger! ♡\n\nIf you've made it this far, I suppose you'd like to know a little more about the girl behind all the projects, research papers, and rather serious-looking academic achievements.\n\nWell, where do I begin?\n\nI'm a girl with a rather hopeless affection for things that don't exist. Magical kingdoms, impossible technologies, fictional characters who have absolutely no business making me cry, and worlds so beautifully imagined that returning to reality feels a little unfair.\n\nI love stories. I love art. I love the way a beautiful piece of music can make an ordinary afternoon feel like a scene from a movie.\n\nAnd somewhere between all these little loves, I fell rather unexpectedly in love with computer science.\n\nFunny how life works, isn't it?"
+    "body": "Really loved Cult of the Lamb gameplay and storyline. It's this kind of game that is cute until its dangerousss. Anyway feel free to use my art work and you can credit me with my full name (Vanessa Atta-Fynn or VAF for short) ♡"
   }
 ];
